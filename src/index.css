@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --dental-sky: #e6fffb;
+  --dental-mint: #99f6e4;
+  --dental-teal: #0f9ba8;
+  --dental-emerald: #10b981;
+  --dental-navy: #0b3b49;
+  --dental-slate: #0f172a;
+  --card-shadow: 0 25px 60px -25px rgba(15, 155, 168, 0.45);
+}
+
+body {
+  @apply text-slate-900;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #f0fffe 0%, #f7fbff 50%, #ffffff 100%);
+  min-height: 100vh;
+}
+
+.alert-error {
+  @apply border-rose-200 bg-rose-50/80 text-rose-700;
+}
+
+.floating-shape {
+  position: absolute;
+  inset: auto;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(15, 155, 168, 0.25) 0%, transparent 70%);
+  filter: blur(20px);
+  animation: float 12s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(20px, -30px, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-shine {
+  animation: shine 3s linear infinite;
+}
+
+/* Custom Golden Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b4941f;
+}
