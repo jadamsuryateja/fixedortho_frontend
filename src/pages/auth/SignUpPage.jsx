@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Lock, Phone, BookOpen, ArrowRight, Loader2, Camera, CheckCircle } from 'lucide-react';
+import { User, Mail, Lock, Phone, BookOpen, ArrowRight, Loader2, Camera, CheckCircle, Eye, EyeOff } from 'lucide-react';
 
 export default function SignUpPage() {
     const navigate = useNavigate();
@@ -14,6 +14,8 @@ export default function SignUpPage() {
         studentClass: '',
         profileImage: null
     });
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [previewUrl, setPreviewUrl] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -80,7 +82,7 @@ export default function SignUpPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4 py-8 sm:py-12 relative overflow-hidden bg-slate-50">
+        <div className="min-h-screen flex items-center justify-center p-0 sm:p-4 py-0 sm:py-12 relative overflow-hidden bg-slate-50">
             {/* Background Decoration */}
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop')] bg-cover bg-center"></div>
@@ -88,18 +90,18 @@ export default function SignUpPage() {
             </div>
 
             {/* Main Card */}
-            <div className="w-full max-w-3xl bg-white rounded-2xl overflow-hidden flex flex-col lg:flex-row relative z-10">
+            <div className="w-full max-w-3xl bg-white sm:rounded-2xl rounded-none overflow-hidden flex flex-col lg:flex-row relative z-10 shadow-xl overflow-y-auto max-h-screen sm:max-h-full">
 
                 {/* Left Side - Visual Panel */}
-                <div className="lg:w-5/12 bg-[#0f172a] relative overflow-hidden p-6 lg:p-8 flex flex-col justify-between min-h-[180px] lg:min-h-full">
+                <div className="lg:w-5/12 bg-[#0f172a] relative overflow-hidden p-6 lg:p-8 flex flex-col justify-between min-h-[140px] lg:min-h-full shrink-0">
                     <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
                     <div className="absolute inset-0 bg-linear-to-br from-[#0f172a]/90 via-[#0f172a]/80 to-[#d4af37]/20"></div>
 
                     <div className="relative z-10">
-                        <div className="h-10 w-10 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center mb-6 border border-white/20 shadow-lg shadow-black/20">
+                        <div className="h-10 w-10 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center mb-4 lg:mb-6 border border-white/20 shadow-lg shadow-black/20">
                             <BookOpen className="h-5 w-5 text-[#d4af37]" />
                         </div>
-                        <h2 className="text-2xl font-bold font-serif text-white mb-3 leading-tight">
+                        <h2 className="text-xl lg:text-2xl font-bold font-serif text-white mb-2 lg:mb-3 leading-tight">
                             Join the <br />
                             <span className="text-transparent bg-clip-text bg-linear-to-r from-[#d4af37] to-[#f3e5ab]">
                                 Elite Circle
@@ -126,7 +128,7 @@ export default function SignUpPage() {
                 </div>
 
                 {/* Right Side - Form */}
-                <div className="lg:w-7/12 p-5 lg:p-8 bg-white">
+                <div className="lg:w-7/12 p-6 lg:p-8 bg-white">
                     <div className="max-w-sm mx-auto">
                         <div className="text-center mb-6">
                             <h3 className="text-xl font-bold text-slate-900 font-serif">Create Account</h3>
@@ -176,7 +178,7 @@ export default function SignUpPage() {
                                             name="name"
                                             type="text"
                                             required
-                                            className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/10 outline-none transition-all text-xs font-medium text-slate-700 placeholder:text-slate-400"
+                                            className="w-full pl-8 pr-3 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/10 outline-none transition-all text-sm sm:text-xs font-medium text-slate-700 placeholder:text-slate-400"
                                             placeholder="Dr. John Doe"
                                             value={formData.name}
                                             onChange={handleChange}
@@ -242,13 +244,24 @@ export default function SignUpPage() {
                                         <Lock className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
                                         <input
                                             name="password"
-                                            type="password"
+                                            type={showPassword ? "text" : "password"}
                                             required
-                                            className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/10 outline-none transition-all text-xs font-medium text-slate-700 placeholder:text-slate-400"
+                                            className="w-full pl-8 pr-10 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/10 outline-none transition-all text-xs font-medium text-slate-700 placeholder:text-slate-400"
                                             placeholder="••••••••"
                                             value={formData.password}
                                             onChange={handleChange}
                                         />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            className="absolute right-3 top-2.5 text-slate-400 hover:text-[#d4af37] transition-colors focus:outline-none"
+                                        >
+                                            {showPassword ? (
+                                                <EyeOff className="h-3.5 w-3.5" />
+                                            ) : (
+                                                <Eye className="h-3.5 w-3.5" />
+                                            )}
+                                        </button>
                                     </div>
                                 </div>
 
@@ -259,13 +272,24 @@ export default function SignUpPage() {
                                         <Lock className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
                                         <input
                                             name="confirmPassword"
-                                            type="password"
+                                            type={showConfirmPassword ? "text" : "password"}
                                             required
-                                            className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/10 outline-none transition-all text-xs font-medium text-slate-700 placeholder:text-slate-400"
+                                            className="w-full pl-8 pr-10 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/10 outline-none transition-all text-xs font-medium text-slate-700 placeholder:text-slate-400"
                                             placeholder="••••••••"
                                             value={formData.confirmPassword}
                                             onChange={handleChange}
                                         />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                            className="absolute right-3 top-2.5 text-slate-400 hover:text-[#d4af37] transition-colors focus:outline-none"
+                                        >
+                                            {showConfirmPassword ? (
+                                                <EyeOff className="h-3.5 w-3.5" />
+                                            ) : (
+                                                <Eye className="h-3.5 w-3.5" />
+                                            )}
+                                        </button>
                                     </div>
                                 </div>
                             </div>

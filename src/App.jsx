@@ -38,6 +38,7 @@ import ScrollToTop from './components/ScrollToTop';
 
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminLoginPage from './pages/admin/AdminLoginPage';
+import ProfilePage from './pages/ProfilePage';
 
 const ConditionalFooter = () => {
   const location = useLocation();
@@ -65,6 +66,7 @@ function App() {
           <Route path="/signup" element={<SignUpPage />} />
           <Route path="/signin" element={<SignInPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
 
           {/* Static Course Categories */}
           <Route path="/courses/fellowship" element={<FellowshipPage />} />

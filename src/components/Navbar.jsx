@@ -68,6 +68,9 @@ export default function Navbar() {
 
   const navItems = [
     { name: 'Home', path: '/' },
+  ];
+
+  const secondaryNavItems = [
     { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];
@@ -199,6 +202,17 @@ export default function Navbar() {
               </div>
             </div>
 
+            {secondaryNavItems.map((item) => (
+              <Link
+                key={item.name}
+                to={item.path}
+                className={`text-sm font-medium transition-colors relative group ${isScrolled ? 'text-slate-700 hover:text-[#d4af37]' : 'text-slate-300 hover:text-[#d4af37]'}`}
+              >
+                {item.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#d4af37] transition-all group-hover:w-full"></span>
+              </Link>
+            ))}
+
             {user ? (
               <div
                 className="relative group"
@@ -230,6 +244,13 @@ export default function Navbar() {
                         <p className="text-sm font-medium text-white truncate">{user.name}</p>
                         <p className="text-xs text-slate-500 truncate">{user.email}</p>
                       </div>
+                      <Link
+                        to="/profile"
+                        className="flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800/50 hover:text-[#d4af37] rounded-lg transition-colors"
+                      >
+                        <User className="h-4 w-4" />
+                        Profile
+                      </Link>
                       <Link
                         to="/dashboard"
                         className="flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800/50 hover:text-[#d4af37] rounded-lg transition-colors"
@@ -351,6 +372,14 @@ export default function Navbar() {
 
             {user ? (
               <>
+                <Link
+                  to="/profile"
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center gap-2 text-base font-medium ${mobileTextClasses}`}
+                >
+                  <User className="h-4 w-4" />
+                  Profile
+                </Link>
                 <Link
                   to="/dashboard"
                   onClick={() => setOpen(false)}

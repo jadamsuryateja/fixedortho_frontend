@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, ArrowRight, Loader2, ShieldCheck } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Loader2, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 
 export default function SignInPage() {
     const navigate = useNavigate();
@@ -9,6 +9,7 @@ export default function SignInPage() {
         password: ''
     });
     const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
 
     const handleChange = (e) => {
@@ -100,13 +101,24 @@ export default function SignInPage() {
                                 </div>
                                 <input
                                     name="password"
-                                    type="password"
+                                    type={showPassword ? "text" : "password"}
                                     required
-                                    className="pl-9 block w-full rounded-lg border-slate-200 bg-slate-50 focus:bg-white focus:border-[#d4af37] focus:ring-[#d4af37]/20 text-sm py-2.5 transition-all outline-none shadow-sm placeholder:text-slate-400"
+                                    className="pl-9 pr-10 block w-full rounded-lg border-slate-200 bg-slate-50 focus:bg-white focus:border-[#d4af37] focus:ring-[#d4af37]/20 text-sm py-2.5 transition-all outline-none shadow-sm placeholder:text-slate-400"
                                     placeholder="••••••••"
                                     value={formData.password}
                                     onChange={handleChange}
                                 />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#d4af37] transition-colors focus:outline-none"
+                                >
+                                    {showPassword ? (
+                                        <EyeOff className="h-4 w-4" />
+                                    ) : (
+                                        <Eye className="h-4 w-4" />
+                                    )}
+                                </button>
                             </div>
                         </div>
                     </div>
