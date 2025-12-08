@@ -144,7 +144,7 @@ export default function HomePage() {
 
           <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-12 font-light leading-relaxed">
             Elevate your dental practice with India's premier orthodontic training.
-            Conducted by <span className="text-white font-medium border-b border-[#d4af37]/50">Fixed Orthodontics</span>,
+            Conducted by <span className="text-white font-medium border-b border-[#d4af37]/50">Indian Dental Academy</span>,
             designed for general practitioners seeking clinical precision.
           </p>
 

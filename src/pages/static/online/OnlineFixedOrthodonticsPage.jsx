@@ -208,7 +208,7 @@ export default function OnlineFixedOrthodonticsPage() {
                             <h2 className="text-2xl font-bold text-[#0f172a] mb-6 font-serif">Course Outline</h2>
                             <div className="grid grid-cols-1 gap-3">
                                 {[
-                                    "450 Cases Power points records for Diagnosis",
+
                                     "Introduction to fixed orthodontics and straight wire technique",
                                     "Instrumentation and Armamentarium",
                                     "Diagnosis and Treatment plan",

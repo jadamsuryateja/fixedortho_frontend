@@ -112,7 +112,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed font-light">
-            Fixed Orthodontics is a leader in continuing dental education, dedicated to training dentists in all aspects of the field and offering a wide range of certified courses in various formats.
+            Indian Dental Academy is a leader in continuing dental education, dedicated to training dentists in all aspects of the field and offering a wide range of certified courses in various formats.
           </p>
         </div>
       </section>
