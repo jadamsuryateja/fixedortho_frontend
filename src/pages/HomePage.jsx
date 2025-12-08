@@ -106,7 +106,7 @@ export default function HomePage() {
         "Visual Demonstrations",
         "Academic Support",
       ],
-      action: () => navigate("/courses/student"),
+      action: () => navigate("/courses/online/student-orthodontics"),
       icon: BookOpen
     },
   ];
